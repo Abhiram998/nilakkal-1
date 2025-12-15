@@ -27,11 +27,9 @@ export function ParkingProvider({ children }: { children: React.ReactNode }) {
   const refreshZones = async () => {
     try {
       const data = await api.getZones();
-      // Ensure we always set an array
       setZones(Array.isArray(data) ? data : []);
     } catch (error) {
       console.error('Failed to fetch zones:', error);
-      // Keep zones as empty array on error
       setZones([]);
     } finally {
       setLoading(false);
@@ -40,8 +38,6 @@ export function ParkingProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     refreshZones();
-    const interval = setInterval(refreshZones, 5000); // Refresh every 5 seconds
-    return () => clearInterval(interval);
   }, []);
 
   const loginAdmin = async (username?: string, password?: string) => {
@@ -72,7 +68,6 @@ export function ParkingProvider({ children }: { children: React.ReactNode }) {
 
   const addZone = async (zoneData: any) => {
     try {
-      // Generate a unique zone ID
       const zoneCount = zones.length + 1;
       const formattedData = {
         id: `Z${zoneCount}`,
@@ -91,7 +86,6 @@ export function ParkingProvider({ children }: { children: React.ReactNode }) {
 
   const updateZone = async (id: string, data: any) => {
     try {
-      // Format data to match backend schema
       const formattedData: any = {};
       if (data.name) formattedData.name = data.name;
       if (data.capacity) formattedData.capacity = data.capacity;
