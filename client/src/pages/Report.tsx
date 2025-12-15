@@ -49,7 +49,7 @@ export default function Report() {
     setTimeout(() => {
         const csvContent = "data:text/csv;charset=utf-8," 
             + "Zone,Type,Vehicle No,Ticket ID,Entry Time\n"
-            + filteredVehicles.map(v => `${v.zoneName},${v.type},${v.number},${v.ticketId},${v.entryTime.toISOString()}`).join("\n");
+            + filteredVehicles.map(v => `${v.zoneName},${v.type},${v.number},${v.ticketId},${v.entryTime}`).join("\n");
         const encodedUri = encodeURI(csvContent);
         const link = document.createElement("a");
         link.setAttribute("href", encodedUri);
@@ -69,7 +69,7 @@ export default function Report() {
      setTimeout(() => {
         const csvContent = "data:text/csv;charset=utf-8," 
             + "Zone,Type,Vehicle No,Ticket ID,Entry Time\n"
-            + filteredVehicles.map(v => `${v.zoneName},${v.type},${v.number},${v.ticketId},${v.entryTime.toISOString()}`).join("\n");
+            + filteredVehicles.map(v => `${v.zoneName},${v.type},${v.number},${v.ticketId},${v.entryTime}`).join("\n");
         const encodedUri = encodeURI(csvContent);
         const link = document.createElement("a");
         link.setAttribute("href", encodedUri);
@@ -181,7 +181,7 @@ export default function Report() {
                         </td>
                         <td className="p-4 font-mono">{v.number}</td>
                         <td className="p-4 text-right font-mono">
-                            {v.entryTime.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}
+                            {new Date(v.entryTime).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}
                         </td>
                     </tr>
                     ))}

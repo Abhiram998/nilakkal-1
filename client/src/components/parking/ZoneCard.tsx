@@ -109,7 +109,7 @@ export function ZoneCard({ zone, detailed = false }: { zone: ParkingZone, detail
                         </div>
                      </div>
                      <div className="text-xs font-mono text-muted-foreground">
-                        {v.entryTime.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}
+                        {new Date(v.entryTime).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}
                      </div>
                    </div>
                  ))}

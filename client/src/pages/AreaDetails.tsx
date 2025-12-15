@@ -189,7 +189,7 @@ export default function AreaDetails() {
                       </div>
                     </div>
                     <div className="text-sm text-muted-foreground font-mono">
-                      {v.entryTime.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}
+                      {new Date(v.entryTime).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}
                     </div>
                   </div>
                 ))}
