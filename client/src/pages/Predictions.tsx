@@ -35,7 +35,7 @@ export default function Predictions() {
       if (result.success) {
         setData(result.data);
       } else {
-        setError(result.message || 'Failed to fetch analytics');
+        setError('Failed to fetch analytics');
       }
     } catch (err) {
       setError('Failed to load analytics data');
@@ -51,7 +51,7 @@ export default function Predictions() {
       if (result.success) {
         await fetchAnalytics();
       } else {
-        setError(result.message || 'Failed to seed data');
+        setError('Failed to seed data');
       }
     } catch (err) {
       setError('Failed to seed historical data');
