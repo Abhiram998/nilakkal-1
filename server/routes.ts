@@ -11,6 +11,15 @@ export async function registerRoutes(
   app.post("/api/admin/login", async (req, res) => {
     try {
       const { username, password } = req.body;
+      
+      // Hardcoded officer login credentials
+      if (username === "police@gmail.com" && password === "575") {
+        return res.json({ 
+          success: true, 
+          admin: { id: "officer-1", username: "police@gmail.com", name: "Police Officer" } 
+        });
+      }
+      
       const admin = await storage.getAdminByUsername(username);
       
       if (!admin || admin.password !== password) {
