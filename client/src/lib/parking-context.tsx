@@ -38,6 +38,8 @@ export function ParkingProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     refreshZones();
+    const interval = setInterval(refreshZones, 5000);
+    return () => clearInterval(interval);
   }, []);
 
   const loginAdmin = async (username?: string, password?: string) => {
